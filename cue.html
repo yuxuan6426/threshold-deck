@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<title>《阈值》5分钟路演提词手卡 &amp; 评委答辩速查</title>
+<style>
+  :root {
+    --bg: #070A10;
+    --card: #111827;
+    --card-2: #162033;
+    --line: rgba(148, 163, 184, 0.22);
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --crimson: #FF5C61;
+    --cyan: #38BDF8;
+    --jade: #34D399;
+    --gold: #FBBF24;
+    --base-size: 21px;
+  }
+  body.light {
+    --bg: #F6F5F0;
+    --card: #FFFFFF;
+    --card-2: #EFECE5;
+    --line: #D8D3C8;
+    --text: #111214;
+    --muted: #525760;
+    --crimson: #C8141D;
+    --cyan: #0369A1;
+    --jade: #047857;
+    --gold: #B45309;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.65;
+    padding-bottom: 90px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sticky Top Control Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7, 10, 16, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
+  }
+  body.light .topbar { background: rgba(246, 245, 240, 0.95); }
+
+  .bar-row {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .timer-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .timer-badge {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 24px;
+    font-weight: 900;
+    padding: 4px 14px;
+    border-radius: 10px;
+    background: rgba(52, 211, 153, 0.16);
+    color: var(--jade);
+    cursor: pointer;
+    user-select: none;
+  }
+  .timer-badge.warn { background: rgba(251, 191, 36, 0.22); color: var(--gold); }
+  .timer-badge.over { background: rgba(255, 92, 97, 0.24); color: var(--crimson); }
+
+  .ctrl-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn {
+    background: var(--card-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:hover, .btn.active { border-color: var(--cyan); color: var(--cyan); }
+  .btn.primary { background: var(--crimson); border-color: var(--crimson); color: #FFFFFF; }
+
+  /* Quick Nav Pills */
+  .nav-pills {
+    max-width: 960px;
+    margin: 8px auto 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-pills a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .nav-pills a.qa-link { border-color: var(--gold); color: var(--gold); }
+
+  /* Main Container */
+  .wrap {
+    max-width: 960px;
+    margin: 16px auto 0;
+    padding: 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .section-head {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-top: 8px;
+    padding-left: 4px;
+  }
+
+  /* Cue Card */
+  .cue-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--crimson);
+    border-radius: 14px;
+    padding: 18px 18px 20px;
+  }
+  .cue-card.cyan { border-left-color: var(--cyan); }
+  .cue-card.gold { border-left-color: var(--gold); }
+  .cue-card.jade { border-left-color: var(--jade); }
+
+  .cue-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .time-chip {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 15px;
+    font-weight: 900;
+    color: #FFFFFF;
+    background: var(--crimson);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .cue-card.cyan .time-chip { background: #0284C7; }
+  .cue-card.gold .time-chip { background: #D97706; }
+  .cue-card.jade .time-chip { background: #059669; }
+
+  .slide-chip {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+
+  .cue-title {
+    font-size: calc(var(--base-size) + 4px);
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  /* Action / Click Reminder Box */
+  .action-box {
+    background: var(--card-2);
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: calc(var(--base-size) - 4px);
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  /* Core Keywords Strip */
+  .kw-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .kw {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: calc(var(--base-size) - 2px);
+    font-weight: 900;
+    background: rgba(56, 189, 248, 0.13);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: var(--cyan);
+  }
+  .kw.red { background: rgba(255, 92, 97, 0.14); border-color: rgba(255, 92, 97, 0.45); color: var(--crimson); }
+  .kw.gold { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.45); color: var(--gold); }
+  .kw.jade { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.45); color: var(--jade); }
+
+  /* Full Speech Paragraphs */
+  .speech {
+    font-size: var(--base-size);
+    line-height: 1.72;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  body.compact .speech { display: none; }
+
+  .hl-num {
+    color: var(--gold);
+    font-weight: 900;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .hl-key {
+    color: var(--cyan);
+    font-weight: 900;
+  }
+  .hl-red {
+    color: var(--crimson);
+    font-weight: 900;
+  }
+  .hl-jade {
+    color: var(--jade);
+    font-weight: 900;
+  }
+
+  .pause-tag {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(255, 92, 97, 0.2);
+    color: var(--crimson);
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  /* Q&A Section */
+  .qa-q {
+    font-size: calc(var(--base-size) + 2px);
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="bar-row">
+    <div class="timer-wrap">
+      <span class="timer-badge" id="timer" onclick="toggleTimer()" title="点一下开始/暂停">05:00</span>
+      <button class="btn primary" id="timerBtn" onclick="toggleTimer()">开始计时</button>
+      <button class="btn" onclick="resetTimer()">重置</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="btn" id="modeBtn" onclick="toggleCompact()">仅看关键词</button>
+      <button class="btn" onclick="changeFont(-2)">A-</button>
+      <button class="btn" onclick="changeFont(2)">A+</button>
+      <button class="btn" onclick="document.body.classList.toggle('light')">日/夜</button>
+      <a class="btn" href="index.html" target="_blank" style="text-decoration:none;">打开PPT ↗</a>
+    </div>
+  </div>
+  <nav class="nav-pills">
+    <a href="#p1">1.开场价值 (0:00)</a>
+    <a href="#p2">2.产品实演 (1:20)</a>
+    <a href="#p3">3.全国243城 (2:45)</a>
+    <a href="#p4">4.架构安全 (3:35)</a>
+    <a href="#p5">5.收官 (4:40)</a>
+    <a href="#qa" class="qa-link">⚡ 评委答辩库</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="section-head">第一部分 · 5 分钟路演逐段提词（共 14 页主线）</div>
+
+  <!-- PART 1 -->
+  <section class="cue-card" id="p1">
+    <div class="cue-meta">
+      <span class="time-chip">00:00 – 01:20</span>
+      <span class="slide-chip">Slide 01 → 04（含大字过渡页 02）</span>
+    </div>
+    <h2 class="cue-title">价值开场：先算企业四笔真账，再亮政府招商王牌</h2>
+    <div class="action-box">操作：S01 封面停 12 秒 → S02 大字过渡页停 3 秒砸金句 → S03 企业四笔账 → S04 政府与园区价值</div>
+    <div class="kw-strip">
+      <span class="kw red">温州亩均 160.3万 (+55.6%)</span>
+      <span class="kw">湖州亩均税 37万 · 机器人 9840台</span>
+      <span class="kw gold">慈溪/余姚研发 +50% · 萧山 5.19</span>
+      <span class="kw jade">东盟 +21% · 磐安信保封顶 · 21-30天</span>
+      <span class="kw">1+11明白账 · 招商硬名片</span>
+    </div>
+    <div class="speech">
+      <p>各位评委、各位领导好。今天我们带来的是一款<strong>今天打开就能帮企业算清账、给政府带来招商政绩</strong>的商业情报产品——<span class="hl-red">《阈值 THE THRESHOLD》</span>。</p>
+      <p><span class="pause-tag">翻 S02 停顿一拍</span><strong>价值，从算清第一笔真账开始。</strong></p>
+      <p><span class="pause-tag">翻 S03</span>先说对<span class="hl-key">企业老板</span>的直接价值：老板只关心扩产去哪最值、园区怎么避坑、出海去哪拿增量、补贴能到手多少。我们直接交出四笔真金白银账：温州规上工业亩均增加值五年跃升 <span class="hl-num">55.6%</span> 到 <span class="hl-num">160.3 万/亩</span>、湖州亩均税收 <span class="hl-num">37 万/亩</span>、温州新增工业机器人 <span class="hl-num">9,840 台</span>；宁波慈溪、余姚研发增速超 <span class="hl-num">50%</span>，萧山标杆小微园容积率 <span class="hl-num">5.19</span>，跨市 A–D 档园区一查避坑；嘉兴对东盟出口高增 <span class="hl-num">21%</span>，磐安信保公示直指「地方综合贡献额」封顶红线；还有锁定 <span class="hl-num">21–30 自然日</span>工程投标窗与柯桥面料双单位比价。四篇报告配四套自测器，笔笔都是真账。</p>
+      <p><span class="pause-tag">翻 S04</span>再说对<span class="hl-jade">政府与园区</span>的直接价值：把过去堆在目录里的开放数据，变成全省 1+11 节点的资产明白账、带权威部门署名的招商投资硬名片，以及普惠辖区中小微的券商级营商新基建。</p>
+    </div>
+  </section>
+
+  <!-- PART 2 -->
+  <section class="cue-card cyan" id="p2">
+    <div class="cue-meta">
+      <span class="time-chip">01:20 – 02:45</span>
+      <span class="slide-chip">Slide 05 → 08（含大字过渡页 05 + 真机实演 07）</span>
+    </div>
+    <h2 class="cue-title">极简体验 + 现场真机实演 + 咨询级洞察标本</h2>
+    <div class="action-box">操作：S05 大字过渡 → S06 三版面 → S07 点沙盒「一键直达大屏」+ 点问数台胶囊 → S08 嘉兴剪刀差双轴图</div>
+    <div class="kw-strip">
+      <span class="kw">极简入口 · 一数多面</span>
+      <span class="kw jade">数字报 / 大屏态势 / 纸面打印</span>
+      <span class="kw red">嘉兴用电 76.3%→73.6%</span>
+      <span class="kw gold">利润净增 191.9亿 → 513.46亿</span>
+      <span class="kw">衢州常山 3.10% 反超 · 894家省科小</span>
+    </div>
+    <div class="speech">
+      <p><span class="pause-tag">翻 S05</span><strong>极简入口，眼见为实。</strong></p>
+      <p><span class="pause-tag">翻 S06</span>老板和领导不需要学复杂软件。同一份核验情报，顶栏一键切换三种专业版面：案头看极简深度数字报，展厅切 1+11 指挥态势大屏，上会批示一键出白底纸面打印版。</p>
+      <p><span class="pause-tag">翻 S07 动手演示</span>现在屏幕里直接运行的就是已上线的公网产品，免登录、零门槛。大家看：默认是《经济学人》质感的数字报；点一下按钮，瞬间切到领导汇报最爱的指挥大屏；点选任意地市或产业问题，自带权威部门署名和动态图表立刻给结论。</p>
+      <p><span class="pause-tag">翻 S08</span>它的结论颗粒度对标头部券商与咨询公司：看嘉兴，2025 年 6 到 9 月工业用电占比从 <span class="hl-num">76.3%</span> 降到 <span class="hl-num">73.6%</span>，规上利润反净增 <span class="hl-num">191.9 亿</span>达到 <span class="hl-num">513.46 亿</span>；看衢州，常山、开化研发强度反超主城柯城，一年新认省科小 <span class="hl-num">894 家</span>——这就是抢占先机的情报壁垒。</p>
+    </div>
+  </section>
+
+  <!-- PART 3 -->
+  <section class="cue-card gold" id="p3">
+    <div class="cue-meta">
+      <span class="time-chip">02:45 – 03:35</span>
+      <span class="slide-chip">Slide 09 → 10（含大字过渡页 09）</span>
+    </div>
+    <h2 class="cue-title">潜在增长格局：不止浙江，面向全国 243 城三级跳</h2>
+    <div class="action-box">操作：S09 大字过渡页停 3 秒 → S10 三层增长进度条展开</div>
+    <div class="kw-strip">
+      <span class="kw gold">全国 243 城 · 37万+数据集</span>
+      <span class="kw jade">浙江法规明确合法获取收益</span>
+      <span class="kw">1.跨省零重建复制</span>
+      <span class="kw">2.园区/政企年度订阅</span>
+      <span class="kw red">3.公共数据 × 企业私有账本</span>
+    </div>
+    <div class="speech">
+      <p><span class="pause-tag">翻 S09</span><strong>不止浙江，面向全国 243 城。</strong></p>
+      <p><span class="pause-tag">翻 S10</span>国家数据局统计，全国已建 <span class="hl-num">243 个</span>地级开放平台、超 <span class="hl-num">37 万个</span>有效数据集；<span class="hl-jade">《浙江省公共数据条例》</span>更明确规定，利用公共数据加工形成的数据产品和服务可以<span class="hl-key">合法获取合理收益</span>。</p>
+      <p>我们的潜在空间分三级跳：第一层，标准范式零重建复制到全国 <span class="hl-num">243 座城市</span>；第二层，向园区、数据局与行业协会提供 <span class="hl-key">B2G/B2B 年度订阅制情报底座</span>；第三层，在本地安全接入企业自有财务与产能账本，叠加行业基准，升级为集团一把手的专属经营大脑。</p>
+    </div>
+  </section>
+
+  <!-- PART 4 -->
+  <section class="cue-card jade" id="p4">
+    <div class="cue-meta">
+      <span class="time-chip">03:35 – 04:40</span>
+      <span class="slide-chip">Slide 11 → 13（第 4 分钟提醒点！）</span>
+    </div>
+    <h2 class="cue-title">架构高明之处与安全底线：轻耦合 × 本地不外流 × 专业报告</h2>
+    <div class="action-box">操作：S11 大字过渡 → S12 轻耦合三大优势（不骂竞品，降维展示） → S13 两条安全铁律</div>
+    <div class="kw-strip">
+      <span class="kw">1.轻耦合 · 不绑死单一模型</span>
+      <span class="kw jade">2.数据不外泄 · 本地分析部署</span>
+      <span class="kw gold">3.交付结论与报告 · 专业工具干专业事</span>
+      <span class="kw red">20文件零出域 · 453项机械对账 · 6项诚实留池</span>
+    </div>
+    <div class="speech">
+      <p><span class="pause-tag">翻 S11</span>最后讲清楚我们的架构高明之处：<strong>专业的事，交给专业的工具与架构。</strong></p>
+      <p><span class="pause-tag">翻 S12</span>相比把采集、计算和问答全绑死在单一云端对话壳的常见做法，我们走的是更契合企业真实分工的<span class="hl-key">轻耦合专业生产链路</span>，有三大优势：</p>
+      <p>第一，<span class="hl-key">架构轻耦合</span>：各环节解耦衔接，不绑死任何黑盒模型，随时替换升级、跨省快速复制；<br>
+      第二，<span class="hl-jade">数据不外泄、不外流</span>：全部原始数据都在本地完成分析与部署，公网只发 20 个纯静态视图；<br>
+      第三，<span class="hl-num">交付的是结论与报告，而不是聊天记录</span>：专业的事由懂行业常识的骨干定口径，交由 <strong>MATLAB、Python 等专业软件与工业级编排工具</strong>跑出硬结论，把经得起审计的报告和自测器交到决策者手上。</p>
+      <p><span class="pause-tag">翻 S13</span>安全与信任只守两条铁律：本地分析部署物理零出域，政务内网今天就能直接用；页面全部 <span class="hl-num">453 项</span>数字由程序机械对账，权限受限的 <span class="hl-num">6 项</span>线索诚实留池，绝不瞎编。</p>
+    </div>
+  </section>
+
+  <!-- PART 5 -->
+  <section class="cue-card" id="p5">
+    <div class="cue-meta">
+      <span class="time-chip">04:40 – 04:55</span>
+      <span class="slide-chip">Slide 14（留 5 秒从容致谢）</span>
+    </div>
+    <h2 class="cue-title">价值收官</h2>
+    <div class="kw-strip">
+      <span class="kw">轻耦合架构</span>
+      <span class="kw jade">本地零出域</span>
+      <span class="kw gold">专业报告交付</span>
+      <span class="kw red">商业与治理价值</span>
+    </div>
+    <div class="speech">
+      <p>轻耦合架构、本地零出域、专业报告交付。<span class="hl-red">《阈值 THE THRESHOLD》</span>，让沉睡的公共数据真正产生商业与治理价值。谢谢各位评委，欢迎提问！</p>
+    </div>
+  </section>
+
+  <!-- Q&A SECTION -->
+  <div class="section-head" id="qa" style="color:var(--gold);margin-top:16px;">第二部分 · 3 分钟评委答辩速查卡（单手秒看）</div>
+
+  <section class="cue-card gold">
+    <div class="qa-q">Q1：你们怎么赚钱？拿政府公共数据商业化合规吗？</div>
+    <div class="action-box">PPT 秒切：Slide 10</div>
+    <div class="kw-strip">
+      <span class="kw gold">《浙江省公共数据条例》35条</span>
+      <span class="kw jade">浙政办发〔2023〕44号</span>
+      <span class="kw">B2G订阅 + 园区定制 + 私有账本融合</span>
+    </div>
+    <div class="speech">
+      <p>完全合规。《浙江省公共数据条例》第三十五条明确规定，对利用公共数据加工形成的数据产品和服务可以<span class="hl-key">依法获取合理收益</span>。我们走三层变现：政府/园区年度底座订阅、产业链专题内参定制，以及面向链主企业的“公共基准 × 私有账本”本地融合部署。</p>
+    </div>
+  </section>
+
+  <section class="cue-card cyan">
+    <div class="qa-q">Q2：为什么不直接做个对话 Agent 让老板随便问原始数据表？</div>
+    <div class="action-box">PPT 秒切：Slide 12</div>
+    <div class="kw-strip">
+      <span class="kw">专业分工</span>
+      <span class="kw red">零常识提问产出不可用</span>
+      <span class="kw jade">专业软件跑结论 + 极简入口交付</span>
+    </div>
+    <div class="speech">
+      <p>数据分析需要行业口径和常识托底——比如识别脱敏星号、跨市口径差异、分轨比价。把专业分析直接下放给不具备统计常识的对话窗口，产出的是无人敢签字的文本。任何企业都有懂业务的骨干：让懂常识的人在后端定口径，用 <strong>MATLAB、Python 等专业工具</strong>跑出可审计的<span class="hl-key">结论与报告</span>，把最简单的成品入口交到老板手上，才是能落地的范式。</p>
+    </div>
+  </section>
+
+  <section class="cue-card jade">
+    <div class="qa-q">Q3：怎么证明没有 AI 幻觉？公网零后端为什么还能点问数台？</div>
+    <div class="action-box">PPT 秒切：按 G 切 Slide 15 &amp; 16</div>
+    <div class="kw-strip">
+      <span class="kw jade">453 项机械数字对账</span>
+      <span class="kw">53 表 MATLAB SHA-256</span>
+      <span class="kw gold">公网 24 组离线预烘焙 · 内网实时 SSE</span>
+    </div>
+    <div class="speech">
+      <p><strong>防幻觉</strong>靠三道机械门禁：构建期强制扫描全部 <span class="hl-num">453 项</span>页面数字与实证账本对账（错一个即阻断上线）、53 份 MATLAB 底表锁死 SHA-256 哈希、无头 Chrome 五视口自动验收。</p>
+      <p><strong>零后端问答</strong>靠“双模问数台”：本地每日定时离线预烘焙覆盖省本级、11 市与四大专题的 <span class="hl-num">24 组</span>研判矩阵打包进静态页，公网零 API Key、零算力费即可流式作答；内网连本机网关自动升格为多模型实时 SSE 推理。</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  let sec = 300;
+  let handle = null;
+  const timerEl = document.getElementById("timer");
+  const timerBtn = document.getElementById("timerBtn");
+
+  function drawTimer() {
+    const abs = Math.abs(sec);
+    const m = String(Math.floor(abs / 60)).padStart(2, "0");
+    const s = String(abs % 60).padStart(2, "0");
+    timerEl.textContent = (sec < 0 ? "-" : "") + `${m}:${s}`;
+    timerEl.className = "timer-badge" + (sec <= 0 ? " over" : sec <= 60 ? " warn" : "");
+  }
+
+  function toggleTimer() {
+    if (handle) {
+      clearInterval(handle);
+      handle = null;
+      timerBtn.textContent = "继续计时";
+    } else {
+      handle = setInterval(() => { sec -= 1; drawTimer(); }, 1000);
+      timerBtn.textContent = "暂停";
+    }
+  }
+
+  function resetTimer() {
+    if (handle) { clearInterval(handle); handle = null; }
+    sec = 300;
+    timerBtn.textContent = "开始计时";
+    drawTimer();
+  }
+
+  let baseSize = 21;
+  function changeFont(delta) {
+    baseSize = Math.max(16, Math.min(32, baseSize + delta));
+    document.documentElement.style.setProperty("--base-size", baseSize + "px");
+  }
+
+  function toggleCompact() {
+    document.body.classList.toggle("compact");
+    const btn = document.getElementById("modeBtn");
+    btn.classList.toggle("active");
+    btn.textContent = document.body.classList.contains("compact") ? "显示整段" : "仅看关键词";
+  }
+
+  drawTimer();
+</script>
+</body>
+</html>
