@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阈值 THE THRESHOLD｜面向政企决策者的商业情报与数据要素价值引擎</title>
+<style>
+  @font-face {
+    font-family: "Daily Song";
+    src: url("fonts/daily-song.woff") format("woff"),
+         url("../docs/fonts/daily-song.woff") format("woff");
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  :root {
+    --d-bg-0: #060911;
+    --d-bg-1: #0B111E;
+    --d-bg-2: #111A2E;
+    --d-line: rgba(148, 163, 184, 0.18);
+    --d-line-hi: rgba(56, 189, 248, 0.38);
+    --d-text-0: #F8FAFC;
+    --d-text-1: #CBD5E1;
+    --d-text-2: #8A9BB5;
+
+    --p-bg-0: #FAF9F6;
+    --p-bg-1: #FFFFFF;
+    --p-bg-2: #F2EFE9;
+    --p-line: #DDD8CE;
+    --p-line-hi: #141414;
+    --p-text-0: #111214;
+    --p-text-1: #3F4248;
+    --p-text-2: #6B6F76;
+
+    --crimson: #E5484D;
+    --crimson-paper: #B0131B;
+    --cyan: #38BDF8;
+    --cyan-paper: #0369A1;
+    --jade: #10B981;
+    --jade-paper: #047857;
+    --gold: #F59E0B;
+    --gold-paper: #B45309;
+
+    --serif: "Daily Song", "Songti SC", "Noto Serif SC", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #03050A;
+    color: var(--d-text-0);
+    font-family: var(--sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 40%, #0E1628 0%, #03050A 75%);
+  }
+
+  .deck {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    transform-origin: center center;
+    box-shadow: 0 32px 96px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+    padding: 42px 58px 46px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .slide.active {
+    display: flex;
+    animation: slideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.994); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Keynote Giant Chapter Interlude Slides (Phone/EV Launch Style) */
+  .slide.interlude {
+    background:
+      radial-gradient(860px 440px at 50% 48%, rgba(56, 189, 248, 0.14), transparent 68%),
+      radial-gradient(620px 340px at 50% 72%, rgba(229, 72, 77, 0.13), transparent 70%),
+      linear-gradient(180deg, #04070E 0%, #080E1B 52%, #04070E 100%);
+    color: var(--d-text-0);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-top: none;
+  }
+  .slide.interlude::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .interlude-tag {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.28em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: interludeReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+  }
+  .interlude-title {
+    font-family: var(--serif);
+    font-size: 76px;
+    line-height: 1.16;
+    letter-spacing: 0.03em;
+    font-weight: 800;
+    max-width: 1120px;
+    color: #FFFFFF;
+    text-shadow: 0 12px 44px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+    animation: interludeReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+  }
+  .interlude-title .em-red { color: var(--crimson); }
+  .interlude-title .em-cyan { color: var(--cyan); }
+  .interlude-title .em-gold { color: var(--gold); }
+  .interlude-line {
+    width: 0;
+    height: 3px;
+    margin: 30px auto 26px;
+    background: linear-gradient(90deg, transparent, var(--crimson), var(--cyan), transparent);
+    animation: lineGrow 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards;
+  }
+  .interlude-sub {
+    font-size: 23px;
+    line-height: 1.5;
+    color: var(--d-text-1);
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: interludeReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+  }
+  @keyframes interludeReveal {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes lineGrow {
+    to { width: 420px; }
+  }
+
+  /* Entrance & Growth Animations */
+  .slide.active .card,
+  .slide.active .tier-row {
+    animation: cardUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .slide.active .card:nth-child(2), .slide.active .tier-row:nth-child(2) { animation-delay: 0.08s; }
+  .slide.active .card:nth-child(3), .slide.active .tier-row:nth-child(3) { animation-delay: 0.16s; }
+  .slide.active .card:nth-child(4) { animation-delay: 0.24s; }
+  @keyframes cardUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .bar-fill {
+    height: 100%;
+    width: 0;
+    transition: width 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .slide.active .bar-fill { width: var(--target-w, 100%); }
+  .slide.active .bar-delay-2 { transition-delay: 0.14s; }
+  .slide.active .bar-delay-3 { transition-delay: 0.28s; }
+
+  .svg-bar {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    transform: scaleY(0);
+    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .slide.active .svg-bar { transform: scaleY(1); }
+  .slide.active .svg-bar.b2 { transition-delay: 0.1s; }
+  .slide.active .svg-bar.b3 { transition-delay: 0.2s; }
+  .slide.active .svg-bar.b4 { transition-delay: 0.3s; }
+
+  .svg-line {
+    stroke-dasharray: 520;
+    stroke-dashoffset: 520;
+    transition: stroke-dashoffset 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+  }
+  .slide.active .svg-line { stroke-dashoffset: 0; }
+
+  /* Standard Themes */
+  .slide.theme-dark {
+    background:
+      radial-gradient(760px 380px at 90% 6%, rgba(56, 189, 248, 0.14), transparent 65%),
+      radial-gradient(640px 340px at 6% 94%, rgba(229, 72, 77, 0.13), transparent 65%),
+      linear-gradient(165deg, #070B14 0%, #0B1222 55%, #070C17 100%);
+    color: var(--d-text-0);
+    border-top: 4px solid var(--crimson);
+  }
+  .slide.theme-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.032) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .slide.theme-paper {
+    background:
+      radial-gradient(520px 260px at 94% 4%, rgba(176, 19, 27, 0.05), transparent 70%),
+      linear-gradient(180deg, #FAF9F6 0%, #F6F4EE 100%);
+    color: var(--p-text-0);
+    border-top: 5px solid var(--crimson-paper);
+  }
+  .slide.theme-paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(17, 18, 20, 0.035) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .slide > * { position: relative; z-index: 1; }
+
+  /* Top Bar */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+  }
+  .theme-dark .top-bar { border-bottom: 1px solid var(--d-line); color: var(--d-text-2); }
+  .theme-paper .top-bar { border-bottom: 1.5px solid var(--p-line-hi); color: var(--p-text-2); }
+
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .theme-dark .brand-pill { color: var(--d-text-0); }
+  .theme-paper .brand-pill { color: var(--p-text-0); }
+
+  .brand-dot {
+    width: 9px; height: 9px;
+    background: var(--crimson);
+    box-shadow: 0 0 12px var(--crimson);
+  }
+  .theme-paper .brand-dot { background: var(--crimson-paper); box-shadow: none; }
+
+  .tag-pill {
+    padding: 4px 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .theme-dark .tag-pill {
+    border: 1px solid var(--d-line-hi);
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--cyan);
+  }
+  .theme-paper .tag-pill {
+    border: 1px solid var(--crimson-paper);
+    background: rgba(176, 19, 27, 0.06);
+    color: var(--crimson-paper);
+  }
+
+  .play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 18px;
+    background: var(--crimson);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(229, 72, 77, 0.38);
+    transition: transform 0.16s ease, background 0.16s ease;
+  }
+  .play-btn:hover { background: #F05257; transform: translateY(-1px); }
+  body.presenting .play-btn-cover { display: none; }
+
+  /* Typography */
+  .kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .theme-dark .kicker { color: var(--crimson); }
+  .theme-paper .kicker { color: var(--crimson-paper); }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: 62px;
+    line-height: 1.08;
+    letter-spacing: 0.02em;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 35px;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 16.5px;
+    line-height: 1.54;
+  }
+  .theme-dark .subtitle { color: var(--d-text-1); }
+  .theme-paper .subtitle { color: var(--p-text-1); }
+
+  /* Grids */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+  .col-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 22px; align-items: stretch; }
+  .col-4-8 { display: grid; grid-template-columns: 4.4fr 7.6fr; gap: 20px; align-items: stretch; }
+
+  /* Cards */
+  .card {
+    padding: 18px 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .theme-dark .card {
+    background: rgba(13, 21, 38, 0.86);
+    border: 1px solid var(--d-line);
+    border-top: 3px solid var(--d-line-hi);
+  }
+  .theme-paper .card {
+    background: var(--p-bg-1);
+    border: 1px solid var(--p-line);
+    border-top: 3px solid var(--p-line-hi);
+    box-shadow: 0 4px 18px rgba(17, 18, 20, 0.04);
+  }
+
+  .card.crimson { border-top-color: var(--crimson); }
+  .theme-paper .card.crimson { border-top-color: var(--crimson-paper); }
+  .card.cyan { border-top-color: var(--cyan); }
+  .theme-paper .card.cyan { border-top-color: var(--cyan-paper); }
+  .card.jade { border-top-color: var(--jade); }
+  .theme-paper .card.jade { border-top-color: var(--jade-paper); }
+  .card.gold { border-top-color: var(--gold); }
+  .theme-paper .card.gold { border-top-color: var(--gold-paper); }
+
+  .card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .card p, .card li { font-size: 14px; line-height: 1.56; }
+  .theme-dark .card p, .theme-dark .card li { color: var(--d-text-1); }
+  .theme-paper .card p, .theme-paper .card li { color: var(--p-text-1); }
+  .card ul { padding-left: 17px; display: flex; flex-direction: column; gap: 7px; }
+
+  /* Big Numbers */
+  .hero-num {
+    font-size: 44px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+  .stat-num {
+    font-size: 34px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    margin: 6px 0;
+  }
+  .stat-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .theme-dark .stat-label { color: var(--d-text-2); }
+  .theme-paper .stat-label { color: var(--p-text-2); }
+
+  .c-crimson { color: var(--crimson); }
+  .theme-paper .c-crimson { color: var(--crimson-paper); }
+  .c-cyan { color: var(--cyan); }
+  .theme-paper .c-cyan { color: var(--cyan-paper); }
+  .c-jade { color: var(--jade); }
+  .theme-paper .c-jade { color: var(--jade-paper); }
+  .c-gold { color: var(--gold); }
+  .theme-paper .c-gold { color: var(--gold-paper); }
+
+  .hl { font-weight: 800; color: var(--cyan); }
+  .theme-paper .hl { color: var(--cyan-paper); }
+  .hl-red { font-weight: 800; color: var(--crimson); }
+  .theme-paper .hl-red { color: var(--crimson-paper); }
+  .hl-jade { font-weight: 800; color: var(--jade); }
+  .theme-paper .hl-jade { color: var(--jade-paper); }
+
+  .pill-strip {
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14.5px;
+  }
+  .theme-paper .pill-strip { background: #111214; color: #FAF9F6; }
+  .theme-dark .pill-strip {
+    background: rgba(56, 189, 248, 0.09);
+    border: 1px solid var(--d-line-hi);
+    color: var(--d-text-0);
+  }
+
+  /* Potential Tiers */
+  .tier-row {
+    display: grid;
+    grid-template-columns: 230px 1fr 165px;
+    gap: 18px;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(13, 21, 38, 0.88);
+    border: 1px solid var(--d-line);
+    border-left: 4px solid var(--cyan);
+  }
+  .tier-row.t2 { border-left-color: var(--gold); }
+  .tier-row.t3 { border-left-color: var(--jade); }
+  .tier-track {
+    height: 10px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid var(--d-line);
+    margin-top: 8px;
+    overflow: hidden;
+  }
+
+  /* Architecture Workflow Contrast */
+  .arch-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 8px;
+  }
+  .flow-node {
+    padding: 12px 15px;
+    background: rgba(6, 10, 18, 0.82);
+    border: 1px solid var(--d-line);
+    border-left: 3px solid var(--cyan);
+  }
+  .flow-node.n2 { border-left-color: var(--jade); }
+  .flow-node.n3 { border-left-color: var(--gold); }
+  .flow-node strong { display: block; font-size: 15px; color: var(--d-text-0); margin-bottom: 3px; }
+  .flow-node span { font-size: 13.3px; color: var(--d-text-1); line-height: 1.5; }
+
+  /* Live Demo Sandbox */
+  .demo-shell {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--d-line-hi);
+    background: #050811;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .demo-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: #0D1526;
+    border-bottom: 1px solid var(--d-line);
+    gap: 10px;
+  }
+  .demo-tabs { display: flex; gap: 8px; align-items: center; }
+  .demo-btn {
+    background: #142038;
+    color: var(--d-text-1);
+    border: 1px solid var(--d-line);
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .demo-btn:hover { border-color: var(--cyan); color: var(--d-text-0); }
+  .demo-btn.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+  .demo-btn.primary {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #FFFFFF;
+  }
+  .demo-url {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--d-text-2);
+    padding: 4px 10px;
+    background: rgba(4, 7, 13, 0.8);
+    border: 1px solid var(--d-line);
+  }
+  .demo-viewport {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    background: #FFFFFF;
+  }
+  .demo-viewport iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* Tables */
+  table.mini-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.mini-table th, table.mini-table td { padding: 8px 10px; text-align: left; }
+  .theme-dark table.mini-table th { border-bottom: 1.5px solid var(--d-line-hi); color: var(--cyan); font-weight: 800; }
+  .theme-dark table.mini-table td { border-bottom: 1px solid var(--d-line); color: var(--d-text-1); }
+
+  /* Floating Presenter HUD */
+  .hud {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(7, 11, 20, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: #E2E8F0;
+    opacity: 0.24;
+    transition: opacity 0.2s ease;
+  }
+  .hud:hover { opacity: 1; }
+  .hud button {
+    background: rgba(255, 255, 255, 0.08);
+    color: #F8FAFC;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hud button:hover { border-color: var(--cyan); color: var(--cyan); }
+  .hud .timer {
+    font-family: var(--mono);
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.16);
+    color: var(--jade);
+  }
+  .hud .timer.warn { background: rgba(245, 158, 11, 0.2); color: var(--gold); }
+  .hud .timer.over { background: rgba(229, 72, 77, 0.25); color: var(--crimson); }
+
+  /* Blackout Screen */
+  .blackout { position: fixed; inset: 0; background: #000000; z-index: 400; display: none; }
+  .blackout.on { display: block; }
+
+  /* Overview Drawer */
+  .overview {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(4, 7, 13, 0.95);
+    backdrop-filter: blur(12px);
+    display: none;
+    flex-direction: column;
+    padding: 28px 40px;
+    overflow-y: auto;
+  }
+  .overview.open { display: flex; }
+  .overview-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 18px; border-bottom: 1px solid var(--d-line); padding-bottom: 12px;
+  }
+  .overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .ov-card {
+    background: #0D1526;
+    border: 1px solid var(--d-line);
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .ov-card:hover, .ov-card.current { border-color: var(--cyan); background: #13203A; }
+  .ov-num { font-family: var(--mono); font-size: 11.5px; color: var(--crimson); font-weight: 800; }
+  .ov-title { font-size: 13.8px; font-weight: 700; color: #F8FAFC; margin-top: 4px; line-height: 1.38; }
+  .ov-tag { font-size: 11px; color: var(--d-text-2); margin-top: 5px; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="deck" id="deck">
+
+    <!-- ==================== SLIDE 01: COVER (DARK) ==================== -->
+    <section class="slide theme-dark active" data-title="封面：把沉睡公共数据变成政企商业情报">
+      <div class="top-bar">
+        <span class="brand-pill"><i class="brand-dot"></i>第五元素 · 杭州｜AI × 数据创新赛</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="tag-pill">赛道 02 · AI × 数据应用</span>
+          <button class="play-btn play-btn-cover" onclick="event.stopPropagation();startPresentation()">▶ 开始播放</button>
+        </div>
+      </div>
+
+      <div style="margin:auto 0;">
+        <div class="kicker">COMMERCIAL INTELLIGENCE &amp; GOVERNANCE ENGINE</div>
+        <h1>阈值 <span style="font-family:Georgia,serif;letter-spacing:0.11em;font-size:50px;color:var(--crimson);">THE THRESHOLD</span></h1>
+        <p style="font-family:var(--serif);font-size:28px;color:var(--cyan);margin:12px 0 14px;">
+          把沉睡的公共数据，变成企业敢拍板的商业情报、政府看得见的招商抓手
+        </p>
+        <p class="subtitle" style="max-width:1040px;">
+          面向企业家与政企决策者的实证商业情报平台：直接把浙江 1+11 省市开放数据转化为<strong>扩产选址、园区避坑、外贸出海与政策补贴的真金白银账本</strong>，打开即用、零门槛拍板、本地分析零出域。
+        </p>
+
+        <div class="grid-4" style="margin-top:32px;">
+          <div class="card crimson">
+            <div class="stat-label">企业扩产硬标尺</div>
+            <div class="stat-num c-crimson" data-count="160.3" data-decimals="1">160.3 <span style="font-size:15px;">万/亩</span></div>
+            <p>温州规上亩均增加值五年跃升 +55.6%，直接指导扩产选址</p>
+          </div>
+          <div class="card cyan">
+            <div class="stat-label">产业提质真信号</div>
+            <div class="stat-num c-cyan" data-count="191.9" data-decimals="1">191.9 <span style="font-size:15px;">亿元</span></div>
+            <p>嘉兴单季利润净增 191.9 亿、工业用电占比反降 2.7%</p>
+          </div>
+          <div class="card jade">
+            <div class="stat-label">开箱即用决策包</div>
+            <div class="stat-num c-jade" data-count="4">4 <span style="font-size:15px;">大报告 + 4 自测器</span></div>
+            <p>覆盖智造、研发、外贸与园区避坑，一键切换三套专业版面</p>
+          </div>
+          <div class="card gold">
+            <div class="stat-label">全国复制大蓝海</div>
+            <div class="stat-num c-gold" data-count="243">243 <span style="font-size:15px;">城 · 37万+数据集</span></div>
+            <p>浙江全域跑通，标准范式直接复制全国地级公共数据平台</p>
+          </div>
+        </div>
+      </div>
+      <div></div>
+    </section>
+
+    <!-- ==================== SLIDE 02: INTERLUDE A ==================== -->
+    <section class="slide interlude" data-title="过渡页 01：价值，从算清第一笔真账开始">
+      <div class="interlude-tag">CHAPTER 01 · IMMEDIATE VALUE</div>
+      <div class="interlude-title">价值，从算清<span class="em-red">第一笔真账</span>开始</div>
+      <div class="interlude-line"></div>
+      <div class="interlude-sub">企业看得见真金白银 · 政府拿得出招商王牌</div>
+    </section>
+
+    <!-- ==================== SLIDE 03: EXISTING VALUE FOR ENTERPRISES (PAPER) ==================== -->
+    <section class="slide theme-paper" data-title="现有价值 01：帮企业老板算清四笔真金白银账">
+      <div class="top-bar">
+        <span class="brand-pill"><i class="brand-dot"></i>01 / 现有价值 · FOR ENTERPRISES</span>
+        <span class="tag-pill">今天打开就能帮企业省钱、避坑、抓增量</span>
+      </div>
+
+      <div>
+        <div class="kicker">IMMEDIATE BUSINESS VALUE</div>
+        <h2>今天打开就能用：直接帮企业算清扩产、研发、园区与出海四笔大账</h2>
+        <p class="subtitle">只交付企业家上会能拍板的经营结论与测算工具，每一笔都直接对应真实成本与增量机会。</p>
+      </div>
+
+      <div class="grid-2" style="gap:18px;flex:1;margin-top:8px;">
+        <div class="card crimson">
+          <div>
+            <div class="stat-label">第一笔账 · 扩产选址与技改</div>
+            <h3>去哪扩产最值？机器换人账怎么算？</h3>
+            <p>温州规上工业亩均增加值五年跃升 <strong class="hl-red">+55.6%</strong> 至 <strong>160.3 万元/亩</strong>，五年新增工业机器人 <strong>9,840 台</strong>；湖州全年亩均税收达 <strong>37.0 万元/亩</strong>。</p>
+          </div>
+          <p style="margin-top:10px;padding-top:8px;border-top:1px solid var(--p-line);font-weight:700;color:var(--crimson-paper);">
+            直接交付：《智造亩均》报告 + 企业亩均产税自测器
+          </p>
+        </div>
+
+        <div class="card cyan">
+          <div>
+            <div class="stat-label">第二笔账 · 研发选址与园区避坑</div>
+            <h3>高研发产业带在哪？如何绕开低效园区？</h3>
+            <p>宁波慈溪（<strong>26.51 亿元，+51.6%</strong>）、余姚（<strong>23.60 亿元，+64.4%</strong>）领跑县域研发；杭州萧山五星标杆小微园容积率达 <strong>5.19</strong>，跨市 A–D 档绩效全排摸，帮企业避开 C/D 档低效载体。</p>
+          </div>
+          <p style="margin-top:10px;padding-top:8px;border-top:1px solid var(--p-line);font-weight:700;color:var(--cyan-paper);">
+            直接交付：《专精特新》报告 + 研发强度与园区筛查器
+          </p>
+        </div>
+
+        <div class="card jade">
+          <div>
+            <div class="stat-label">第三笔账 · 外贸出海与政策补贴</div>
+            <h3>增量市场在哪？出口补贴能拿到多少？</h3>
+            <p>嘉兴对东盟出口高增 <strong class="hl-jade">+21.0%</strong>（占比 <strong>18.06%</strong>），余姚/慈溪贡献六区县 <strong>53.7%</strong> 进出口；磐安公示账本实证出口信保奖补受「地方综合贡献额」封顶约束，避免误算现金流。</p>
+          </div>
+          <p style="margin-top:10px;padding-top:8px;border-top:1px solid var(--p-line);font-weight:700;color:var(--jade-paper);">
+            直接交付：《商贸出海》报告 + 政策封顶实证参考
+          </p>
+        </div>
+
+        <div class="card gold">
+          <div>
+            <div class="stat-label">第四笔账 · 工程投标与供应链比价</div>
+            <h3>招投标留多久准备期？原材料怎么比价不吃亏？</h3>
+            <p>串联法定招标原件锁定 <strong>21–30 自然日</strong>工程投标黄金准备期；柯桥轻纺城面料严格按「元/米」与「元/公斤」分轨比价，筛出 <strong>4 款零波动常青款</strong>指导采购锁价。</p>
+          </div>
+          <p style="margin-top:10px;padding-top:8px;border-top:1px solid var(--p-line);font-weight:700;color:var(--gold-paper);">
+            直接交付：柯桥面料双单位比价器 + 工程排期参考
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: EXISTING VALUE FOR GOVERNMENT & PARKS (PAPER) ==================== -->
+    <section class="slide theme-paper" data-title="现有价值 02：给数据局、经信委与园区的招商治理抓手">
+      <div class="top-bar">
+        <span class="brand-pill"><i class="brand-dot"></i>02 / 现有价值 · FOR GOVERNMENT &amp; PARKS</span>
+        <span class="tag-pill">让公共数据从“沉淀成本”变成“营商王牌”</span>
+      </div>
+
+      <div>
+        <div class="kicker">PUBLIC GOVERNANCE &amp; INVESTMENT ATTRACTION</div>
+        <h2>给政府与园区的直接价值：一键盘活开放数据，变现为招商与服务政绩</h2>
+        <p class="subtitle">把各地已建成的公共数据开放目录，直接转化为可展示、可服务、可考核的政企高价值交付物。</p>
+      </div>
+
+      <div class="grid-3" style="margin:10px 0;">
+        <div class="card crimson">
+          <div>
+            <div class="stat-label">VALUE 01 · 数据局资产体检</div>
+            <h3 style="font-size:20px;margin:6px 0 10px;">全省 1+11 节点一本明白账</h3>
+            <p>一眼看清省本级与 11 个设区市的数据供给健康度、高价值开箱即用清单以及待补齐短板，把“数据治理成效”变成可视化、可汇报的年度体检报告。</p>
+          </div>
+          <div style="margin-top:12px;font-size:13px;font-weight:800;color:var(--crimson-paper);">价值：精准指导补数，避免盲目投入</div>
+        </div>
+
+        <div class="card cyan">
+          <div>
+            <div class="stat-label">VALUE 02 · 招商引资硬名片</div>
+            <h3 style="font-size:20px;margin:6px 0 10px;">带权威部门署名的投资账本</h3>
+            <p>向来浙考察的链主企业直接展示经信、统计、科技部门署名的亩均产税、研发增速与标杆园区数据，用硬实证替代空口承诺，大幅缩短招商谈判周期。</p>
+          </div>
+          <div style="margin-top:12px;font-size:13px;font-weight:800;color:var(--cyan-paper);">价值：提升招商说服力与落地转化率</div>
+        </div>
+
+        <div class="card jade">
+          <div>
+            <div class="stat-label">VALUE 03 · 普惠营商新基建</div>
+            <h3 style="font-size:20px;margin:6px 0 10px;">让中小微享受券商级情报</h3>
+            <p>大企业花几十万买咨询报告，中小微企业买不起。《阈值》以零门槛在线数字报和经营自测器普惠辖区企业，让数据开放真正惠及实体经济。</p>
+          </div>
+          <div style="margin-top:12px;font-size:13px;font-weight:800;color:var(--jade-paper);">价值：打造“数据要素×”营商示范标杆</div>
+        </div>
+      </div>
+
+      <div class="pill-strip">
+        <span><strong style="color:var(--crimson);">双向共赢：</strong>企业拿到能赚钱、能避坑的商业实证，政府拿到看得见、用得上的数据要素政绩。</span>
+        <span style="font-family:var(--mono);color:var(--jade);font-weight:800;">免登录 · 即开即用</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: INTERLUDE B ==================== -->
+    <section class="slide interlude" data-title="过渡页 02：极简入口，眼见为实">
+      <div class="interlude-tag">CHAPTER 02 · PRODUCT EXPERIENCE</div>
+      <div class="interlude-title"><span class="em-cyan">极简入口</span>，眼见为实</div>
+      <div class="interlude-line"></div>
+      <div class="interlude-sub">一套核验情报 · 一键切换三种版面 · 现场真机体验</div>
+    </section>
+
+    <!-- ==================== SLIDE 06: MULTI-LAYOUT PRODUCT (PAPER) ==================== -->
+    <section class="slide theme-paper" data-title="产品形态：极简入口，一套情报适配三种决策场景">
+      <div class="top-bar">
+        <span class="brand-pill"><i class="brand-dot"></i>03 / 产品体验 · ONE INTELLIGENCE, THREE SCENES</span>
+        <span class="tag-pill">老板和领导不需要学软件，打开就能看懂</span>
+      </div>
+
+      <div>
+        <div class="kicker">ULTIMATE SIMPLICITY AT THE FRONT</div>
+        <h2>极简入口、一数多面：同一份核验情报，一键切换三种专业版面</h2>
+        <p class="subtitle">把专业与复杂锁在背后，在前端提供极简顶栏一键切换，无缝覆盖案头、展厅与会议室。</p>
+      </div>
+
+      <div class="grid-3" style="margin:10px 0;">
+        <div class="card crimson">
+          <div>
+            <div class="stat-label">场景一 · 案头深读（默认首页）</div>
+            <h3 style="font-family:var(--serif);font-size:22px;margin:6px 0 10px;">极简深度数字报</h3>
+            <p>如顶级财经内参般清爽克制：直给核心结论、交互式实证图表、12 城市速查与智能问数参谋，3 分钟掌握全省产业风向。</p>
+          </div>
+          <div style="margin-top:12px;padding-top:8px;border-top:1px solid var(--p-line);font-size:13px;font-weight:700;">适用：企业家日常研判、机构研究员深读</div>
+        </div>
+
+        <div class="card cyan">
+          <div>
+            <div class="stat-label">场景二 · 展厅汇报（一键切换）</div>
+            <h3 style="font-family:var(--serif);font-size:22px;margin:6px 0 10px;">1+11 指挥态势大屏</h3>
+            <p>一键展开浙江省本级与 11 市雷达飞线态势舱，点选任意地市实时下钻产业健康度、核心指标与最新浙江产业动态流。</p>
+          </div>
+          <div style="margin-top:12px;padding-top:8px;border-top:1px solid var(--p-line);font-size:13px;font-weight:700;">适用：领导视察、招商推介、政务指挥厅</div>
+        </div>
+
+        <div class="card jade">
+          <div>
+            <div class="stat-label">场景三 · 上会批示（一键切换）</div>
+            <h3 style="font-family:var(--serif);font-size:22px;margin:6px 0 10px;">白底纸面阅读与打印版</h3>
+            <p>专为内部上会、领导批示和文件归档设计的出版级纯白版面，保留全部矢量图表与权威部门署名，直接打印就是成套内参。</p>
+          </div>
+          <div style="margin-top:12px;padding-top:8px;border-top:1px solid var(--p-line);font-size:13px;font-weight:700;">适用：政府常务会材料、企业董事会报告</div>
+        </div>
+      </div>
+
+      <div class="pill-strip">
+        <span><strong>极致轻量与零门槛：</strong>打开链接即用，无需下载 APP、无需注册登录，手机、平板、笔记本与超宽汇报大屏全自适应。</span>
+        <span style="color:var(--cyan);font-weight:800;">下一页：现场真机实演 →</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: LIVE INTERACTIVE DEMO SANDBOX (DARK) ==================== -->
+    <section class="slide theme-dark" data-title="现场真机实演：已上线公网净室站实时交互">
+      <div class="top-bar">
+        <span class="brand-pill"><i class="brand-dot"></i>04 / 眼见为实 · LIVE PRODUCT DEMO</span>
+        <span class="tag-pill">实时运行中的公网产品 · 所见即所得</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px;">
+        <h2 style="font-size:28px;margin-bottom:0;">现场实演：一键切换三套版面、点选地市下钻与智能问数参谋</h2>
+        <span style="font-size:13px;color:var(--cyan);font-weight:700;">直接在下方窗口实时交互操作</span>
+      </div>
+
+      <div class="demo-shell">
+        <div class="demo-toolbar">
+          <div class="demo-tabs">
+            <button class="demo-btn active" onclick="switchDemo('pages', this)">公网线上版（GitHub Pages）</button>
+            <button class="demo-btn" onclick="switchDemo('screen', this)">一键直达大屏态势（?screen=1）</button>
+            <button class="demo-btn" onclick="switchDemo('local', this)">本地离线副本</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="demo-url" id="demoUrlLabel">https://yuxuan6426.github.io/threshold-cockpit/</span>
+            <button class="demo-btn primary" onclick="openDemoNewTab()">新窗口全屏 ↗</button>
+          </div>
+        </div>
+        <div class="demo-viewport">
+          <iframe id="liveDemoFrame" src="https://yuxuan6426.github.io/threshold-cockpit/" title="阈值 THE THRESHOLD 实时产品演示"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: CONSULTING-GRADE INSIGHT SPECIMEN (PAPER) ==================== -->
+    <section class="slide theme-paper" data-title="结果含金量：一张图看懂咨询公司级决策颗粒度">
+      <div class="top-bar">
+        <span class="brand-pill"><i class="brand-dot"></i>05 / 洞察含金量 · CONSULTING-GRADE DEPTH</span>
+        <span class="tag-pill">看得见的利润剪刀差与县域反超信号</span>
+      </div>
+
+      <div>
+        <div class="kicker">WHY DECISION-MAKERS PAY ATTENTION</div>
+        <h2>这不是浅层数据堆砌：一张图看懂嘉兴「降能耗 × 增利润」产业拐点</h2>
+        <p class="subtitle">交付达到头部券商与咨询机构颗粒度的跨表结论，帮企业与政府提前锁定产业跃迁信号。</p>
+      </div>
+
+      <div class="col-5-7" style="flex:1;margin-top:8px;">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card crimson" style="flex:1;">
+            <div>
+              <div class="stat-label">制造业提质剪刀差 · 嘉兴实证</div>
+              <div class="hero-num c-crimson" data-count="513.46" data-decimals="2">513.46 <span style="font-size:17px;font-weight:700;">亿元</span></div>
+              <p style="margin-top:8px;">2025 年 6–9 月，嘉兴工业用电占全社会比重由 <strong>76.3%</strong> 降至 <strong>73.6%</strong>，规上工业累计利润反净增 <strong class="hl-red">191.90 亿元</strong>——印证高附加值产业替代高耗能。</p>
+            </div>
+          </div>
+          <div class="card cyan" style="flex:1;">
+            <div>
+              <div class="stat-label">隐形冠军爆发 · 衢州县域反超</div>
+              <div class="hero-num c-cyan" data-count="3.10" data-decimals="2">3.10 <span style="font-size:18px;font-weight:700;">% 研发强度</span></div>
+              <p style="margin-top:8px;">常山（<strong>3.10%</strong>）、开化（<strong>2.99%</strong>）研发占营收比反超主城柯城（<strong>2.07%</strong>），全市单年认定省科小 <strong>894 家</strong>——为产业投资提前锁定高成长洼地。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="justify-content:space-between;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <h3 style="margin:0;">嘉兴 2025 年 6–9 月：用电占比回落 vs 累计利润跃升</h3>
+            <span style="font-size:12px;color:var(--p-text-2);font-weight:700;">权威署名：嘉兴市统计局</span>
+          </div>
+          <svg viewBox="0 0 600 278" width="100%" height="270" style="display:block;">
+            <line x1="55" y1="35" x2="545" y2="35" stroke="#E5E1D8" stroke-dasharray="3,3"/>
+            <line x1="55" y1="90" x2="545" y2="90" stroke="#E5E1D8" stroke-dasharray="3,3"/>
+            <line x1="55" y1="145" x2="545" y2="145" stroke="#E5E1D8" stroke-dasharray="3,3"/>
+            <line x1="55" y1="200" x2="545" y2="200" stroke="#E5E1D8" stroke-dasharray="3,3"/>
+            <line x1="55" y1="235" x2="545" y2="235" stroke="#111214" stroke-width="1.5"/>
+
+            <text x="48" y="39" text-anchor="end" font-size="11" fill="#6B6F76" font-family="monospace">600亿</text>
+            <text x="48" y="94" text-anchor="end" font-size="11" fill="#6B6F76" font-family="monospace">450亿</text>
+            <text x="48" y="149" text-anchor="end" font-size="11" fill="#6B6F76" font-family="monospace">300亿</text>
+            <text x="48" y="204" text-anchor="end" font-size="11" fill="#6B6F76" font-family="monospace">150亿</text>
+
+            <text x="553" y="39" text-anchor="start" font-size="11" fill="#B0131B" font-family="monospace">78%</text>
+            <text x="553" y="110" text-anchor="start" font-size="11" fill="#B0131B" font-family="monospace">76%</text>
+            <text x="553" y="180" text-anchor="start" font-size="11" fill="#B0131B" font-family="monospace">74%</text>
+            <text x="553" y="235" text-anchor="start" font-size="11" fill="#B0131B" font-family="monospace">72%</text>
+
+            <rect class="svg-bar b1" x="95"  y="128" width="58" height="107" fill="#0369A1" opacity="0.86"/>
+            <rect class="svg-bar b2" x="215" y="108" width="58" height="127" fill="#0369A1" opacity="0.86"/>
+            <rect class="svg-bar b3" x="335" y="87"  width="58" height="148" fill="#0369A1" opacity="0.86"/>
+            <rect class="svg-bar b4" x="455" y="64"  width="58" height="171" fill="#047857"/>
+
+            <text x="124" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#0369A1">321.56亿</text>
+            <text x="244" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#0369A1">381.4亿</text>
+            <text x="364" y="79"  text-anchor="middle" font-size="12" font-weight="800" fill="#0369A1">445.8亿</text>
+            <text x="484" y="56"  text-anchor="middle" font-size="12.5" font-weight="900" fill="#047857">513.46亿</text>
+
+            <polyline class="svg-line" points="124,99 244,126 364,162 484,189" fill="none" stroke="#B0131B" stroke-width="3.5"/>
+            <circle cx="124" cy="99"  r="5.5" fill="#FFFFFF" stroke="#B0131B" stroke-width="3"/>
+            <circle cx="244" cy="126" r="5.5" fill="#FFFFFF" stroke="#B0131B" stroke-width="3"/>
+            <circle cx="364" cy="162" r="5.5" fill="#FFFFFF" stroke="#B0131B" stroke-width="3"/>
+            <circle cx="484" cy="189" r="6"   fill="#B0131B" stroke="#FFFFFF" stroke-width="2"/>
+
+            <text x="124" y="86"  text-anchor="middle" font-size="12" font-weight="800" fill="#B0131B">76.3%</text>
+            <text x="244" y="147" text-anchor="middle" font-size="12" font-weight="800" fill="#B0131B">75.5%</text>
+            <text x="364" y="183" text-anchor="middle" font-size="12" font-weight="800" fill="#B0131B">74.4%</text>
+            <text x="484" y="211" text-anchor="middle" font-size="12.5" font-weight="900" fill="#B0131B">73.6%</text>
+
+            <text x="124" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111214">2025年6月</text>
+            <text x="244" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111214">2025年7月</text>
+            <text x="364" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111214">2025年8月</text>
+            <text x="484" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111214">2025年9月</text>
+
+            <rect x="65" y="10" width="12" height="10" fill="#0369A1"/>
+            <text x="82" y="19" font-size="11.5" font-weight="700" fill="#3F4248">规上工业累计利润（亿元，左轴）</text>
+            <line x1="295" y1="15" x2="315" y2="15" stroke="#B0131B" stroke-width="3"/>
+            <text x="322" y="19" font-size="11.5" font-weight="700" fill="#B0131B">工业用电占全社会比重（%，右轴）</text>
+          </svg>
+          <p style="font-size:13.2px;color:var(--p-text-1);border-top:1px solid var(--p-line);padding-top:9px;">
+            <strong>商业决策启示：</strong>高能耗占比回落而利润加速扩张，说明当地工业正跨过“拼要素成本”阶段，优先承接高端制造与高附加值技改项目。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09: INTERLUDE C ==================== -->
+    <section class="slide interlude" data-title="过渡页 03：不止浙江，面向全国 243 城">
+      <div class="interlude-tag">CHAPTER 03 · SCALABLE POTENTIAL</div>
+      <div class="interlude-title">不止浙江，面向全国 <span class="em-gold">243</span> 城</div>
+      <div class="interlude-line"></div>
+      <div class="interlude-sub">从省级实证样本，走向全国数据要素商业底座</div>
+    </section>
+
+    <!-- ==================== SLIDE 10: POTENTIAL VALUE & MACRO BACKING (DARK) ==================== -->
+    <section class="slide theme-dark" data-title="潜在价值：从浙江复制到全国 243 城的三层增长曲线">
+      <div class="top-bar">
+        <span class="brand-pill"><i class="brand-dot"></i>06 / 潜在价值 · SCALABLE GROWTH HORIZON</span>
+        <span class="tag-pill">国家数据要素战略 × 浙江合法授权运营红利</span>
+      </div>
+
+      <div>
+        <div class="kicker">FUTURE POTENTIAL &amp; COMMERCIAL SPACE</div>
+        <h2>政策撑腰、空间明确：从浙江走向全国的三层增量价值曲线</h2>
+        <p class="subtitle">国家数据局统计全国已建 <strong>243 个</strong>地级及以上公共数据开放平台、超 <strong>37 万个</strong>有效数据集；《浙江省公共数据条例》以法规明确<strong>加工数据产品和服务可获取合理收益</strong>。</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;margin:10px 0;">
+        <div class="tier-row">
+          <div>
+            <div class="stat-label" style="color:var(--cyan);">第一层 · 跨省横向复制</div>
+            <div style="font-size:20px;font-weight:900;margin-top:3px;">一省跑通 → 全国 243 城</div>
+          </div>
+          <div>
+            <p style="font-size:14px;color:var(--d-text-1);">整套数据治理与版面编译模式完全标准化，只需更换各地开放平台接口与行业指标，即可零重建产出江苏、广东、山东等各地《企业实证日报》。</p>
+            <div class="tier-track"><div class="bar-fill" style="--target-w:58%;background:linear-gradient(90deg,#38BDF8,#2563EB);"></div></div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:22px;font-weight:900;color:var(--cyan);">243 城蓝海</div>
+            <div style="font-size:12px;color:var(--d-text-2);">极低边际复制成本</div>
+          </div>
+        </div>
+
+        <div class="tier-row t2">
+          <div>
+            <div class="stat-label" style="color:var(--gold);">第二层 · 政企年度订阅</div>
+            <div style="font-size:20px;font-weight:900;margin-top:3px;">园区与产业集群情报底座</div>
+          </div>
+          <div>
+            <p style="font-size:14px;color:var(--d-text-1);">面向各地数据局、高新区、产业协会与金融机构提供年度订阅：持续交付定制化招商态势大屏、园区评级月报与行业竞争对标内参。</p>
+            <div class="tier-track"><div class="bar-fill bar-delay-2" style="--target-w:78%;background:linear-gradient(90deg,#F59E0B,#D97706);"></div></div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:22px;font-weight:900;color:var(--gold);">B2G + B2B</div>
+            <div style="font-size:12px;color:var(--d-text-2);">合规授权可持续变现</div>
+          </div>
+        </div>
+
+        <div class="tier-row t3">
+          <div>
+            <div class="stat-label" style="color:var(--jade);">第三层 · 私有融合参谋</div>
+            <div style="font-size:20px;font-weight:900;margin-top:3px;">公共数据 × 企业自有账本</div>
+          </div>
+          <div>
+            <p style="font-size:14px;color:var(--d-text-1);">本地安全接入企业自身财务、产能与供应链表，与全省同行业公共基准实时对标，升级为链主企业与集团一把手的专属经营决策大脑。</p>
+            <div class="tier-track"><div class="bar-fill bar-delay-3" style="--target-w:100%;background:linear-gradient(90deg,#10B981,#059669);"></div></div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:22px;font-weight:900;color:var(--jade);">深度护城河</div>
+            <div style="font-size:12px;color:var(--d-text-2);">高粘性高客单价</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pill-strip">
+        <span><strong style="color:var(--gold);">政策背书：</strong>国家数据局 2025 年明确以“市场化、价值化”推动公共数据开发利用，浙江率先以地方法规确立授权运营合法收益机制。</span>
+        <span style="color:var(--jade);font-weight:800;">顺势而为 · 预期清晰</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: INTERLUDE D ==================== -->
+    <section class="slide interlude" data-title="过渡页 04：专业的事，交给专业的工具与架构">
+      <div class="interlude-tag">CHAPTER 04 · ARCHITECTURE &amp; SECURITY</div>
+      <div class="interlude-title">专业的事，交给<span class="em-red">专业的工具</span>与架构</div>
+      <div class="interlude-line"></div>
+      <div class="interlude-sub">轻耦合解耦 · 数据本地不出域 · 交付敢拍板的结论报告</div>
+    </section>
+
+    <!-- ==================== SLIDE 12: ARCHITECTURE ADVANTAGE (DARK) ==================== -->
+    <section class="slide theme-dark" data-title="架构高明之处：轻耦合 × 本地安全 × 专业结论报告">
+      <div class="top-bar">
+        <span class="brand-pill"><i class="brand-dot"></i>07 / 架构优势 · LIGHTLY-COUPLED PRODUCTION PIPELINE</span>
+        <span class="tag-pill">从“通用对话壳”跃升为“专业级轻耦合决策链路”</span>
+      </div>
+
+      <div>
+        <div class="kicker">ARCHITECTURAL EVOLUTION</div>
+        <h2>同样是极简入口，为什么我们的交付敢上会、敢拍板？</h2>
+        <p class="subtitle">相比把分析过程全部押注在单一云端对话式 Agent 上的常见路径，我们选择了更克制、更贴合企业真实分工的<strong>轻耦合专业生产链路</strong>。</p>
+      </div>
+
+      <div class="col-4-8" style="flex:1;margin-top:10px;">
+        <div class="card" style="border-top-color:rgba(148,163,184,0.45);">
+          <div>
+            <div class="stat-label" style="color:var(--d-text-2);">行业常见路径 · 通用对话式 Agent</div>
+            <h3 style="font-size:19px;margin:6px 0 12px;color:var(--d-text-1);">单点重耦合的天然边界</h3>
+            <ul>
+              <li><strong>架构重耦合</strong>：采集、计算与展示绑死在单一对话平台与黑盒模型中，换模型或换数据源即需推倒重来。</li>
+              <li><strong>数据需上云</strong>：往往需要将原始表格直接上传外部云端接口，难以满足政企与大企业“核心数据不出内网”的红线。</li>
+              <li><strong>交付偏对话</strong>：产出以即时聊天文本为主，把统计口径把关与真伪判断的负担重新推回给决策者。</li>
+            </ul>
+          </div>
+          <div style="margin-top:12px;padding:10px 12px;background:rgba(148,163,184,0.08);border-left:3px solid var(--d-text-2);font-size:13px;color:var(--d-text-1);">
+            本质差异：数据分析需要行业常识与专业工具托底，不能把专业判断简单下放为对话问答。
+          </div>
+        </div>
+
+        <div class="card cyan">
+          <div>
+            <div class="stat-label" style="color:var(--cyan);">《阈值》架构思路 · 三大高明之处</div>
+            <h3 style="font-size:20px;margin:6px 0 6px;">把专业留在后端工具链，把成品报告交到决策者手上</h3>
+            <div class="arch-flow">
+              <div class="flow-node">
+                <strong>1. 架构高明 · 轻耦合模块化设计</strong>
+                <span>数据获取、计量分析、动态配对与多版面渲染彼此解耦、标准契约衔接；不绑死任何单一模型或平台，可依托 Antigravity / Codex / Claude Code 等工业级编排环境随时替换升级、跨省零重建复制。</span>
+              </div>
+              <div class="flow-node n2">
+                <strong>2. 安全高明 · 数据不外泄、不外流，全程本地分析与部署</strong>
+                <span>全部原始政务表、企业账本与计算任务都在本地工作站完成分析与部署，云端只发布 20 个纯静态视图文件——从物理架构上彻底杜绝敏感数据外流。</span>
+              </div>
+              <div class="flow-node n3">
+                <strong>3. 交付高明 · 专业工具生产「结论与报告」，而非聊天记录</strong>
+                <span>专业的事由懂业务常识的骨干定口径，交由专业软件与工具（MATLAB 计量复算 + Python 跨表校验）跑出硬结论，最终交付的是权威署名、经得起审计的结论报告与自测器。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: SECURITY & TRUST BOUNDARY (PAPER) ==================== -->
+    <section class="slide theme-paper" data-title="安全底线：本地部署零出域与绝不瞎编的诚实边界">
+      <div class="top-bar">
+        <span class="brand-pill"><i class="brand-dot"></i>08 / 安全底线 · ZERO-EXFILTRATION &amp; TRUST</span>
+        <span class="tag-pill">政务内网与大企业直接敢用的两条铁律</span>
+      </div>
+
+      <div>
+        <div class="kicker">SECURITY WITHOUT COMPLEXITY</div>
+        <h2>安全与信任只守两条铁律：数据绝对不出域、结论绝对不瞎编</h2>
+        <p class="subtitle">政企一把手不需要听晦涩的技术细节，只需要确认两件事：<strong>数据安不安全？结论靠不靠谱？</strong></p>
+      </div>
+
+      <div class="grid-2" style="flex:1;margin-top:10px;">
+        <div class="card jade">
+          <div>
+            <div class="stat-label" style="color:var(--jade-paper);">安全铁律一 · 本地分析部署，云端物理零出域</div>
+            <h3 style="font-size:22px;margin:6px 0 12px;">原始底表与密钥 100% 锁在本机</h3>
+            <ul>
+              <li><strong>分析与部署全在本地</strong>：全部原始档案、专业计量软件与模型密钥永久留存在本地隔离工作站，不上传任何第三方云端。</li>
+              <li><strong>公网最小暴露面</strong>：对外发布的仅是 <strong>20 个</strong>通过审计的纯静态视图文件——<strong>零后端服务器、零数据库、零 API Key、零原表下载口</strong>。</li>
+              <li><strong>权威脱敏署名</strong>：彻底剥离内部裸库表编码，对外统一呈现数据提供部门权威署名，天然满足政企网络安全审计。</li>
+            </ul>
+          </div>
+          <div style="margin-top:14px;padding:11px 14px;background:rgba(4,120,87,0.08);border-left:4px solid var(--jade-paper);font-size:13.8px;font-weight:800;color:var(--jade-paper);">
+            结果：数据不外泄、不外流，政务内网今天就能直接部署验收。
+          </div>
+        </div>
+
+        <div class="card crimson">
+          <div>
+            <div class="stat-label" style="color:var(--crimson-paper);">安全铁律二 · 机械溯源与诚实边界</div>
+            <h3 style="font-size:22px;margin:6px 0 12px;">每个数字都能查账，残缺数据绝不外推</h3>
+            <ul>
+              <li><strong>453 项数字机械对账</strong>：页面上每一个呈现出来的数字，发布前全部由程序自动与实证账本强制核对，错一个数字即阻断上线。</li>
+              <li><strong>不把局部吹成全局</strong>：对目前因权限受限仅返回少量预览的 <strong>6 项高价值信号</strong>，诚实归入「阈下线索池」并写明补证条件，绝不编造结论。</li>
+              <li><strong>有变化才自动更新</strong>：内置内容指纹比对机制，上游无实质更新不折腾，异常自动回滚至稳定版。</li>
+            </ul>
+          </div>
+          <div style="margin-top:14px;padding:11px 14px;background:rgba(176,19,27,0.07);border-left:4px solid var(--crimson-paper);font-size:13.8px;font-weight:800;color:var(--crimson-paper);">
+            结果：零统计幻觉，每一页报告结论都经得起审计与上会追问。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: KEYNOTE CLOSING (DARK) ==================== -->
+    <section class="slide theme-dark" data-title="收官：价值总账与立即合作体验">
+      <div class="top-bar">
+        <span class="brand-pill"><i class="brand-dot"></i>09 / 价值收官 · READY TO DEPLOY</span>
+        <span class="tag-pill">阈值 THE THRESHOLD</span>
+      </div>
+
+      <div style="margin:auto 0;text-align:center;">
+        <div class="kicker" style="font-size:13px;">LIGHTLY-COUPLED · LOCAL-FIRST · DECISION-READY</div>
+        <h1 style="font-size:50px;margin:10px 0 18px;">
+          轻耦合架构 · 本地零出域 · 专业报告交付<br>让公共数据真正<span style="color:var(--crimson);">产生商业与治理价值</span>
+        </h1>
+        <p class="subtitle" style="margin:0 auto 30px;max-width:880px;font-size:18px;">
+          现有价值今天可用，潜在空间复制全国 243 城，专业工具与极简入口兼得。
+        </p>
+
+        <div class="grid-3" style="text-align:left;max-width:1080px;margin:0 auto;">
+          <div class="card crimson">
+            <div>
+              <div class="stat-label">免登录在线体验</div>
+              <h3 style="color:var(--cyan);font-family:var(--mono);font-size:13.8px;margin-top:6px;">yuxuan6426.github.io/threshold-cockpit/</h3>
+              <p style="margin-top:8px;">三套版面一键切换、四篇浙江企业实证报告、四套自测器与 24 组即点即答问数参谋。</p>
+            </div>
+          </div>
+          <div class="card cyan">
+            <div>
+              <div class="stat-label">公开纯静态净室仓</div>
+              <h3 style="color:var(--cyan);font-family:var(--mono);font-size:13.8px;margin-top:6px;">github.com/yuxuan6426/threshold-cockpit</h3>
+              <p style="margin-top:8px;">20 文件零泄露纯静态架构，零外部依赖，支持独立安全审查。</p>
+            </div>
+          </div>
+          <div class="card jade">
+            <div>
+              <div class="stat-label">可复制标准行业底座</div>
+              <h3 style="color:var(--jade);font-family:var(--mono);font-size:13.8px;margin-top:6px;">suites/threshold-intel-suite</h3>
+              <p style="margin-top:8px;">轻耦合标准技能套件，一键本地部署迁移至任意省市数据局、园区或链主企业。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div></div>
+    </section>
+
+    <!-- ==================== SLIDE 15: APPENDIX Q&A 1 (DARK) ==================== -->
+    <section class="slide theme-dark" data-title="答辩备页 1：机械数字溯源与工程验收证据">
+      <div class="top-bar">
+        <span class="brand-pill"><i class="brand-dot"></i>APPENDIX A · 评委技术深挖备页</span>
+        <span class="tag-pill">零幻觉门禁与自动化验收</span>
+      </div>
+
+      <div>
+        <div class="kicker">TECHNICAL VERIFICATION BACKUP</div>
+        <h2>Q&amp;A 备页 1：底层如何机械保障 453 个数字 100% 零幻觉？</h2>
+      </div>
+
+      <div class="grid-2" style="flex:1;margin-top:12px;">
+        <div class="card cyan">
+          <div>
+            <h3>三道自动化构建门禁</h3>
+            <table class="mini-table" style="margin-top:10px;">
+              <thead>
+                <tr><th>校验环节</th><th>核验范围</th><th>实测结果</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>audit_numbers.py</code></td>
+                  <td>全部渲染 HTML 可见数值</td>
+                  <td style="color:var(--jade);font-weight:700;">453 项 100% 溯源通过</td>
+                </tr>
+                <tr>
+                  <td><code>handoff-assets.json</code></td>
+                  <td>53 份 MATLAB 基线 CSV</td>
+                  <td style="color:var(--jade);font-weight:700;">SHA-256 逐表一致</td>
+                </tr>
+                <tr>
+                  <td><code>check.py</code></td>
+                  <td>无头 Chrome 五视口 + 交互</td>
+                  <td style="color:var(--jade);font-weight:700;">0 溢出 · 0 外链 · 全通过</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px;">数据驱动叙事：四篇报告核心正文均由 <code>issue_bundle.json</code> 实证账本派生，手写篡改任意数字即触发构建阻断。</p>
+        </div>
+
+        <div class="card crimson">
+          <div>
+            <h3>专业工具盘活高噪数据的四步法</h3>
+            <ul>
+              <li><strong>纵向锁全量</strong>：精准筛选 457 张单次返回全量的短序列母体（如温州五年工业机器人全量 9,840 台）。</li>
+              <li><strong>横向拼面板</strong>：联立同构区县表与连续月度表（如宁波 6 区县、嘉兴 6–9 月），构建完整横截面与时间序列。</li>
+              <li><strong>跨源补原件</strong>：关联公共资源交易网 9 份法定招标原件，交叉锁定 21–30 自然日工程投标窗。</li>
+              <li><strong>阈下诚实留池</strong>：对 6 项受限信号写清补证路径，绝不越界外推。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 16: APPENDIX Q&A 2 (DARK) ==================== -->
+    <section class="slide theme-dark" data-title="答辩备页 2：双模问数台与跨设备一键迁移">
+      <div class="top-bar">
+        <span class="brand-pill"><i class="brand-dot"></i>APPENDIX B · 评委技术深挖备页</span>
+        <span class="tag-pill">双模问数台与低成本部署</span>
+      </div>
+
+      <div>
+        <div class="kicker">DUAL-MODE ASK DESK &amp; PORTABILITY</div>
+        <h2>Q&amp;A 备页 2：公网零后端如何实现问答？换设备如何快速落地？</h2>
+      </div>
+
+      <div class="grid-2" style="flex:1;margin-top:12px;">
+        <div class="card jade">
+          <div>
+            <h3>双模问数参谋（公网零算力费 vs 内网全开放）</h3>
+            <ul>
+              <li><strong class="hl-jade">公网纯静态模式（GitHub Pages）</strong>：本地每日定时离线预烘焙 <strong>24 组</strong>覆盖省本级、11 设区市与四大专题的研判卡及图表路由，零 API Key、零后端费用即可秒出带图表的流式响应。</li>
+              <li><strong class="hl">局域网实时模式（本机 serve.py）</strong>：内网指挥室无缝升格为开放问题实时 SSE 流式推理，支持多模型主备网关与白名单回退。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card gold">
+          <div>
+            <h3>跨单位、跨设备 1 分钟迁移部署</h3>
+            <ul>
+              <li><strong>标准化 ASC v1.1 轻耦合套件</strong>：<code>suites/threshold-intel-suite</code> 零外部框架依赖，自动探测本机 Python 与 MATLAB R2021b 环境。</li>
+              <li><strong>一行命令挂载</strong>：执行 <code>npm --prefix suites/threshold-intel-suite run link-harnesses</code> 即可跨 Antigravity / Codex / Claude Code 自愈挂载。</li>
+              <li><strong>静默定时巡检</strong>：自动识别内容指纹有效变更，支持失败一键回滚。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Floating Presenter HUD -->
+<div class="hud" id="hud">
+  <button class="play-btn" style="padding:4px 12px;font-size:12px;box-shadow:none;" onclick="startPresentation()" title="全屏开始播放">▶ 开始播放</button>
+  <button onclick="prevSlide()" title="上一页 (←)">◀</button>
+  <span id="slideCounter" style="font-family:var(--mono);font-weight:800;min-width:54px;text-align:center;">01 / 16</span>
+  <button onclick="nextSlide()" title="下一页 (→)">▶</button>
+  <span class="timer" id="timerDisplay" onclick="toggleTimer()" style="cursor:pointer;" title="点击开始/暂停 5 分钟倒计时 (T)">05:00</span>
+  <button onclick="toggleOverview()" title="全部页面总览 (G)">总览</button>
+  <button onclick="toggleFullscreen()" title="全屏演示 (F)">全屏</button>
+</div>
+
+<!-- Blackout Screen -->
+<div class="blackout" id="blackout" onclick="toggleBlackout()"></div>
+
+<!-- 16-Slide Overview Drawer -->
+<div class="overview" id="overview">
+  <div class="overview-head">
+    <div>
+      <strong style="font-size:18px;color:#F8FAFC;">《阈值 THE THRESHOLD》16 页发布会导航</strong>
+      <span style="margin-left:12px;font-size:13px;color:#94A3B8;">点击卡片直达 · 按 ESC 或 G 关闭</span>
+    </div>
+    <button onclick="toggleOverview()" style="background:#1E293B;color:#F8FAFC;border:1px solid #334155;padding:6px 14px;cursor:pointer;font-weight:700;">关闭 ✕</button>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<script>
+  const deck = document.getElementById("deck");
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const counterEl = document.getElementById("slideCounter");
+  const overviewEl = document.getElementById("overview");
+  const overviewGrid = document.getElementById("overviewGrid");
+  const blackoutEl = document.getElementById("blackout");
+  let current = 0;
+
+  function fitDeck() {
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    deck.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener("resize", fitDeck);
+  fitDeck();
+
+  function animateNumbers(slideEl) {
+    const els = slideEl.querySelectorAll("[data-count]");
+    els.forEach(el => {
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || "0", 10);
+      const unitSpan = el.querySelector("span");
+      const unitHtml = unitSpan ? unitSpan.outerHTML : "";
+      const duration = 680;
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = target * eased;
+        const formatted = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString("en-US");
+        el.innerHTML = formatted + " " + unitHtml;
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function showSlide(idx) {
+    current = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => {
+      s.classList.remove("active");
+      if (i === current) {
+        void s.offsetWidth;
+        s.classList.add("active");
+        animateNumbers(s);
+      }
+    });
+    counterEl.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+    renderOverview();
+  }
+
+  function nextSlide() { showSlide(current + 1); }
+  function prevSlide() { showSlide(current - 1); }
+
+  function startPresentation() {
+    document.body.classList.add("presenting");
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+    if (!timerHandle) toggleTimer();
+    showSlide(current);
+  }
+
+  // Live Demo Sandbox Switcher (Slide 07)
+  let currentDemoUrl = "https://yuxuan6426.github.io/threshold-cockpit/";
+  function switchDemo(mode, btn) {
+    const frame = document.getElementById("liveDemoFrame");
+    const label = document.getElementById("demoUrlLabel");
+    document.querySelectorAll(".demo-tabs .demo-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    if (mode === "pages") {
+      currentDemoUrl = "https://yuxuan6426.github.io/threshold-cockpit/";
+    } else if (mode === "screen") {
+      currentDemoUrl = "https://yuxuan6426.github.io/threshold-cockpit/?screen=1";
+    } else if (mode === "local") {
+      currentDemoUrl = "../docs/index.html";
+    }
+    frame.src = currentDemoUrl;
+    label.textContent = currentDemoUrl;
+  }
+  function openDemoNewTab() {
+    window.open(currentDemoUrl, "_blank", "noopener");
+  }
+
+  // 5-Minute Countdown Timer
+  let timerSec = 300;
+  let timerHandle = null;
+  const timerEl = document.getElementById("timerDisplay");
+  function updateTimerUI() {
+    const abs = Math.abs(timerSec);
+    const m = String(Math.floor(abs / 60)).padStart(2, "0");
+    const s = String(abs % 60).padStart(2, "0");
+    timerEl.textContent = (timerSec < 0 ? "-" : "") + `${m}:${s}`;
+    timerEl.className = "timer" + (timerSec <= 0 ? " over" : timerSec <= 60 ? " warn" : "");
+  }
+  function toggleTimer() {
+    if (timerHandle) {
+      clearInterval(timerHandle);
+      timerHandle = null;
+    } else {
+      timerHandle = setInterval(() => {
+        timerSec -= 1;
+        updateTimerUI();
+      }, 1000);
+    }
+  }
+
+  function renderOverview() {
+    overviewGrid.innerHTML = slides.map((s, i) => `
+      <div class="ov-card ${i === current ? "current" : ""}" onclick="showSlide(${i});toggleOverview();">
+        <div class="ov-num">SLIDE ${String(i + 1).padStart(2, "0")} ${i >= 14 ? "· 技术备页" : s.classList.contains("interlude") ? "· 大字过渡" : ""}</div>
+        <div class="ov-title">${s.dataset.title || ""}</div>
+        <div class="ov-tag">${s.classList.contains("interlude") ? "发布会大字幕" : s.classList.contains("theme-paper") ? "深度数字报幕" : "暗场发布会幕"}</div>
+      </div>
+    `).join("");
+  }
+  function toggleOverview() { overviewEl.classList.toggle("open"); }
+  function toggleBlackout() { blackoutEl.classList.toggle("on"); }
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  // Left-Click to Advance (ignore buttons, links, iframe, demo toolbar, HUD)
+  deck.addEventListener("click", (e) => {
+    if (overviewEl.classList.contains("open")) return;
+    if (e.target.closest("button, a, iframe, .demo-shell, .hud, .overview")) return;
+    nextSlide();
+  });
+
+  // Mouse Wheel Navigation (debounced, preserves iframe scroll)
+  let wheelLock = false;
+  window.addEventListener("wheel", (e) => {
+    if (overviewEl.classList.contains("open")) return;
+    if (e.target.closest(".demo-shell, iframe")) return;
+    if (wheelLock || Math.abs(e.deltaY) < 12) return;
+    wheelLock = true;
+    if (e.deltaY > 0) nextSlide(); else prevSlide();
+    setTimeout(() => { wheelLock = false; }, 420);
+  }, { passive: true });
+
+  // Keyboard & Full Clicker Support
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "b" || e.key === "B" || e.key === ".") {
+      e.preventDefault(); toggleBlackout(); return;
+    }
+    if (blackoutEl.classList.contains("on")) {
+      blackoutEl.classList.remove("on"); return;
+    }
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) {
+      if (overviewEl.classList.contains("open")) return;
+      e.preventDefault(); nextSlide();
+    } else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) {
+      if (overviewEl.classList.contains("open")) return;
+      e.preventDefault(); prevSlide();
+    } else if (e.key === "g" || e.key === "G") {
+      toggleOverview();
+    } else if (e.key === "Escape") {
+      overviewEl.classList.remove("open");
+    } else if (e.key === "t" || e.key === "T") {
+      toggleTimer();
+    } else if (e.key === "f" || e.key === "F") {
+      toggleFullscreen();
+    } else if (e.key >= "1" && e.key <= "9") {
+      showSlide(parseInt(e.key, 10) - 1);
+    } else if (e.key === "0") {
+      showSlide(9);
+    }
+  });
+
+  showSlide(0);
+  updateTimerUI();
+</script>
+</body>
+</html>
